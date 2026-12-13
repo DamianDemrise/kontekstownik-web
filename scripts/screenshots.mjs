@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
 const URL_ = process.argv[2] || 'http://localhost:4188/';
-const OUT = process.argv[3] || 'docs/screenshots';
+const OUT = process.argv[3] || process.env.KX_SHOTS || 'docs/screenshots';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SIZES = [
   [390, 844, 'en-mobile-390x844', true, 'en/'], [1366, 768, 'en-laptop-1366x768', false, 'en/'],
@@ -27,29 +27,49 @@ for (const [w, h, name, mobile, path = ''] of SIZES) {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
   await page.goto(new URL(path, URL_).href, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1800);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity)
+      .map(a => a.finished.catch(() => {})));
+  });
   const r = await page.evaluate(() => {
     const rect = (s) => document.querySelector(s).getBoundingClientRect();
-    const tiles = document.querySelector('.brand-tiles'), logo = rect('.brand__svg'),
-      yt = rect(tiles ? '.brand-tile--main a[data-platform="youtube"]' : '.cta--yt'), tt = rect(tiles ? '.brand-tile--main a[data-platform="tiktok"]' : '.cta--tt');
+    const logo = rect('.travel-logo');
+    const yt = rect('.travel-social a[data-platform="youtube"]');
+    const tt = rect('.travel-social a[data-platform="tiktok"]');
+    const social = [...document.querySelectorAll('.travel-social a')].map(a => a.getBoundingClientRect());
+    const legal = rect('.legal');
+    const overlaps = (a,b) => a.right > b.left && b.right > a.left && a.bottom > b.top && b.bottom > a.top;
     return {
       hScroll: document.documentElement.scrollWidth > window.innerWidth,
       vScroll: document.documentElement.scrollHeight > window.innerHeight,
       logoClipped: logo.left < 0 || logo.right > window.innerWidth,
-      ctaH: Math.round(Math.min(yt.height, tt.height)),
+      clipped: [...document.querySelectorAll('.travel-cover *, .travel-list *, .materials__head *')].some((el) => {
+        const {left, right} = el.getBoundingClientRect();
+        return left < -1 || right > window.innerWidth + 1;
+      }),
+      ctaH: Math.round(Math.min(...social.map(r => r.height))),
       ctaW: [Math.round(yt.width), Math.round(tt.width)],
-      overlap: !(yt.right <= tt.left || tt.bottom <= yt.top || yt.bottom <= tt.top || tt.right <= yt.left),
+      overlap: social.some((r,i) => overlaps(r,legal) || social.slice(i + 1).some(b => overlaps(r,b))),
     };
   });
-  const bad = r.hScroll || r.logoClipped || r.overlap || r.ctaH < 44 || errors.length;
+  const bad = r.hScroll || r.logoClipped || r.clipped || r.overlap || r.ctaH < 44 || errors.length;
   if (bad) failed++;
-  console.log(`${bad ? 'FAIL' : 'ok  '} ${name}: hScroll=${r.hScroll} vScroll=${r.vScroll} logoClipped=${r.logoClipped} cta=${r.ctaW.join('/')}x${r.ctaH} overlap=${r.overlap}${errors.length ? ' errors=' + errors.join(' | ') : ''}`);
-  // Obrazy są lazy: przewijamy całą stronę, żeby zrzut pełnej strony nie miał pustych okładek.
-  await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });
-  await page.waitForTimeout(600);
+  console.log(`${bad ? 'FAIL' : 'ok  '} ${name}: hScroll=${r.hScroll} vScroll=${r.vScroll} logoClipped=${r.logoClipped} clipped=${r.clipped} cta=${r.ctaW.join('/')}x${r.ctaH} overlap=${r.overlap}${errors.length ? ' errors=' + errors.join(' | ') : ''}`);
+  // Jeżeli strona ma karty filmów, przewiń ją, żeby uruchomić ładowanie okładek.
+  if (await page.$('img[loading="lazy"]')) {
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+        scrollTo(0, y);
+        await new Promise(r => setTimeout(r, 120));
+      }
+      scrollTo(0, 0);
+    });
+    await page.waitForTimeout(600);
+  }
   const broken = await page.$$eval('img', (is) => is.filter((i) => i.getBoundingClientRect().width > 0 && (!i.complete || i.naturalWidth === 0)).map((i) => i.getAttribute('src')));
   if (broken.length) { failed++; console.log(`FAIL ${name}: niezaładowane obrazy ${broken.join(', ')}`); }
-  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: false });
+  if (!process.env.KX_SKIP_SHOTS) await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: false });
   await ctx.close();
 }
 await browser.close();
