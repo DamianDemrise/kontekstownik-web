@@ -87,3 +87,16 @@ Kanały i materiały to zwykłe linki zewnętrzne; bez odtwarzaczy i skryptów p
 nie jest promowany, ponieważ publikacje TikTok Kids są odłożone. Materiał Andziaks pokazuje potwierdzone publikacje YouTube, Instagram i TikTok.
 Kids pokazuje 4 opublikowane filmy z serii „Gry, bajki i internet” z linkami Instagram.
 Źródła treści nowych landingów: `scripts/brands.mjs`; wygląd: `src/styles/brands.css`.
+
+## Podróże z kontekstem – strona główna PL i EN
+
+Na stronie głównej poprzedni układ zastępuje okładka magazynu podróżniczego.
+Słowny logotyp KONTEKSTOWNIK ma wariant jasny na ciemnej panoramie. W ikonie przeglądarki
+i na ekranie telefonu jest pinezka z górami. Grafiki znajdują się w `public/brand/main/podroze*`.
+Kolory to granat morski #062733, papier #FFF7E4, zieleń #086558 i pomarańcz #FF8A00.
+Montserrat uzupełnia kursywa Georgia z systemową szeryfową czcionką zastępczą.
+Na telefonie panorama zajmuje górę okładki, a tekst trafia na ciemne tło poniżej.
+Trzy notatki z tras zawierają wskazówki i odsyłacze do organizatorów.
+Pod nimi znajduje się całe archiwum, formularz, a następnie przejścia do Kids i Influ.
+Treść i struktura są w `scripts/home-render.mjs`, style w `src/styles/home.css`.
+Strony poszczególnych materiałów, Kids i Influ zachowują własną identyfikację.

@@ -1,0 +1,16 @@
+{
+  "name": "KONTEKSTOWNIK",
+  "short_name": "Kontekstownik",
+  "lang": "pl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#062733",
+  "theme_color": "#062733",
+  "icons": [
+    {
+      "src": "/brand/main/podroze-k.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

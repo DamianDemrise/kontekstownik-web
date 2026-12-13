@@ -1,4 +1,4 @@
-// Przyklejony pasek „Nowy materiał ↓”: pojawia się chwilę po wejściu (a jeśli jest baner zgody – dopiero
+// Przyklejony pasek „Archiwum ↓”: pojawia się chwilę po wejściu (a jeśli jest baner zgody – dopiero
 // po decyzji, żeby na telefonie nie zasłaniać przycisków), znika po dotarciu do sekcji albo po zamknięciu.
 const DISMISS_KEY = 'kontekstownik-pill-closed';
 
@@ -20,9 +20,9 @@ export function initNewPill() {
   const banner = document.getElementById('consent');
   const bannerOpen = () => banner && !banner.hidden;
   let timeUp = false;
-  // Na stronie z kafelkami marek pasek nie zasłania hero: pokazuje się dopiero po przewinięciu poza nie.
-  const tiles = document.querySelector('.brand-tiles');
-  let heroGone = !tiles;
+  // Skrót pojawia się po przewinięciu okładki.
+  const cover = document.querySelector('.travel-cover');
+  let heroGone = !cover;
   const show = () => {
     if (done || !timeUp || !heroGone || bannerOpen() || !pill.hidden) return;
     pill.classList.add('is-off');
@@ -31,9 +31,9 @@ export function initNewPill() {
   };
   if (banner) new MutationObserver(show).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
 
-  if (tiles) new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; if (heroGone) show(); }).observe(tiles);
+  if (cover) new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; if (heroGone) show(); }).observe(cover);
 
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) finish(); }, { threshold: 0.15 }).observe(section);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) finish(); }).observe(section);
 
   pill.querySelector('[data-new-pill-link]').addEventListener('click', (e) => {
     e.preventDefault();
