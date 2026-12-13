@@ -14,7 +14,6 @@
 .journey {
   --ink: #062733;
   --paper: #fff7e4;
-  --sea: #086558;
   --measure: min(87%, 1440px);
   --serif: Georgia, "Times New Roman", serif;
   background: var(--ink);
@@ -32,7 +31,7 @@
 }
 .travel-cover .travel-wrap {
   display: grid; grid-template-rows: auto 1fr auto;
-  min-height: clamp(680px, 94svh, 1100px);
+  min-height: 100vh; min-height: 100dvh;
 }
 .travel-header {
   display: flex; align-items: center; justify-content: space-between;
@@ -41,12 +40,6 @@
 }
 .travel-header > a { display: flex; align-items: center; margin-right: auto; min-height: 44px; }
 .travel-logo { width: clamp(215px, 23vw, 355px); height: auto; }
-.travel-nav, .travel-channels { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 45px); }
-.travel-nav a, .travel-channels a, .travel-foot a, .travel-list a {
-  font-size: clamp(.835rem, 1vw, 1rem); line-height: 1.4; font-weight: 650;
-  display: inline-flex; align-items: center; min-height: 44px;
-}
-.travel-nav a:hover, .travel-channels a:hover, .travel-foot a:hover { color: #ffb34e; }
 .travel-header .lang {
   position: static; padding: 0; gap: 0; border: 0; font-size: .8125rem;
   background: none; align-items: center;
@@ -58,10 +51,10 @@
 .travel-header .lang::before { content: ""; height: 15px; width: 1px; background: #fff7e47d; order: 1; }
 .travel-header .lang a:last-child { order: 2; }
 
-.travel-copy { align-self: center; padding: clamp(46px, 6vh, 86px) 0 26px; }
-.travel-copy h1, .travel-notes h2 { margin: 0; letter-spacing: -.055em; font-weight: 800; text-wrap: balance; }
+.travel-copy { align-self: center; padding: clamp(20px, 4vh, 60px) 0; }
+.travel-copy h1 { margin: 0; letter-spacing: -.055em; font-weight: 800; text-wrap: balance; }
 .travel-copy h1 { font-size: clamp(4.5rem, min(8.15vw, 14vh), 9rem); line-height: 1.01; }
-.travel-copy em, .travel-notes em { font: italic 400 1.04em/1.05 var(--serif); letter-spacing: -.05em; }
+.travel-copy em { font: italic 400 1.04em/1.05 var(--serif); letter-spacing: -.05em; }
 .travel-copy em { display: block; color: var(--paper); }
 .travel-copy p {
   margin: clamp(22px, 3.25vh, 36px) 0 clamp(26px, 4vh, 40px);
@@ -82,89 +75,49 @@
 }
 .travel-social a:first-child svg { width: 25px; height: 25px; }
 .travel-social a:hover { color: var(--ink); background: var(--paper); border-color: var(--paper); }
-.travel-foot { display: flex; align-items: center; justify-content: space-between; gap: 8%; padding-bottom: 28px; }
-.travel-foot a { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; gap: 13px; }
-.travel-foot a span { font-size: 1.45rem; color: #ffa436; }
-.travel-path { width: 46%; max-width: 580px; opacity: .8; margin-left: auto; }
+
+.travel-foot {
+  display: flex; align-items: center; justify-content: flex-end; gap: 7%;
+  padding: 0 0 max(24px, env(safe-area-inset-bottom)) 300px;
+}
+.travel-path { width: min(73%, 580px); opacity: .8; }
 .travel-compass { width: clamp(83px, 7.6vw, 112px); opacity: .92; }
+.journey + .legal {
+  width: min(87%, 1440px); margin-inline: auto; color: #e2eeed;
+  justify-content: flex-start; pointer-events: none;
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + clamp(41.5px, 3.8vw, 56px) - 22px);
+}
+.journey + .legal :is(a, button) { pointer-events: auto; min-height: 44px; display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: no-preference) {
   .travel-copy { animation: rise-in .55s var(--ease-out) both; }
   .travel-path path { animation: travel-dash 5s linear infinite; }
 }
 @keyframes travel-dash { to { stroke-dashoffset: -44; } }
 
-/* Drukowany notes, trzy kolejne punkty na jednej trasie. */
-.travel-notes {
-  padding: clamp(64px, 6.4vw, 108px) 0 clamp(64px, 7.2vw, 118px); color: var(--ink);
-  background: radial-gradient(ellipse at 75% 30%, #fff8e9, transparent 70%), #f7eedc;
-}
-.travel-kicker, .travel-location, .travel-tip strong {
-  display: flex; align-items: center; gap: 13px;
-  font-weight: 750; font-size: .72rem; color: var(--sea); letter-spacing: .15em; text-transform: uppercase;
-}
-.travel-kicker::before { content: ""; height: 3px; width: 38px; background: #e87708; }
-.travel-notes h2 { font-size: clamp(2.4rem, 4.25vw, 4.9rem); margin: 18px 0 clamp(36px, 3.8vw, 64px); }
-.travel-notes em { color: var(--sea); }
-.travel-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
-.travel-list article { display: flex; flex-direction: column; position: relative; align-items: flex-start; }
-.travel-location { width: 100%; }
-.travel-location span {
-  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink);
-  background: #ffab4a; font-size: .82rem; font-weight: 750; letter-spacing: .03em;
-}
-.travel-location::after { content: ""; flex: 1; border-top: 1px dashed #2476699e; }
-.travel-list h3 { margin: 24px 0 10px; font: bold clamp(1.88rem, 2.77vw, 3.25rem)/1.12 var(--serif); letter-spacing: -.035em; }
-.travel-list h4 { font-size: 1rem; margin: 0 0 14px; letter-spacing: -.02em; }
-.travel-list p { font-size: clamp(.95rem, 1.07vw, 1.1rem); line-height: 1.72; color: #173d44; text-wrap: pretty; }
-.travel-tip { margin: 24px 0 16px; }
-.travel-tip strong { margin-bottom: 7px; }
-.travel-list a { margin-top: auto; color: var(--sea); gap: 10px; border-bottom: 1px solid; }
-.travel-list a:hover { color: #954213; }
-.travel-list a span:first-child { font-size: 1.3rem; }
-.travel-list a:focus-visible { outline-color: var(--sea); }
-.journey .materials { background: linear-gradient(180deg, #062733, #0b1c26 640px, var(--bg)); padding-inline: 0; }
-.journey .materials__inner { width: var(--measure); max-width: none; }
-.journey .materials__head { gap: 14px 36px; }
-.journey .materials__title { letter-spacing: -.045em; color: var(--paper); }
-.journey .materials__sub { text-transform: none; letter-spacing: 0; font-weight: 550; color: #c2d7d4; }
-.travel-archive-pl { font-size: .9rem; color: #ffc078; text-decoration: underline; text-underline-offset: 4px; }
-.journey .topic-cta { scroll-margin-block: 80px; }
-.travel-channels { justify-content: center; padding-bottom: 14px; background: var(--bg); }
-.travel-channels a { font-size: .875rem; color: #c2d7d4; }
-.travel-channels a[aria-current] { color: var(--paper); }
-.journey + .new-pill { width: min(312px, calc(100vw - 32px)); padding-left: 16px; background: #062733f7; }
 
 @media (max-width: 1000px) {
   .journey { --measure: 90%; }
+  .journey + .legal { width: 90%; }
   .travel-header { gap: 20px; }
   .travel-copy p { width: min(30em, 65%); }
-  .travel-list { gap: 3.5%; }
   .travel-image { object-position: 72% center; }
 }
 @media (max-width: 820px) {
-  .travel-header { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-block: 15px 3px; }
-  .travel-header .lang { grid-column: 2; grid-row: 1; }
-  .travel-nav { grid-column: 1/-1; gap: 26px; }
+  .travel-header { gap: 0; padding-block: 15px; }
   .travel-logo { width: min(55vw, 270px); }
-  .travel-nav a { font-size: .8rem; }
   .travel-copy h1 { font-size: clamp(3.35rem, 10.2vw, 5rem); }
-  .travel-cover .travel-wrap { min-height: clamp(710px, 90svh, 870px); }
   .travel-copy p { width: min(30em, 77%); }
-  .travel-list { grid-template-columns: 1fr; gap: 42px; }
-  .travel-list h3 { margin-top: 18px; font-size: 2rem; }
-  .travel-tip { margin: 18px 0 7px; }
   .travel-foot { gap: 4%; }
-  .travel-path { width: 33%; }
-  .travel-notes em { display: block; }
+  .travel-path { width: 58%; }
 }
 @media (max-width: 620px) {
   .journey { --measure: calc(100% - 44px); }
-  .travel-cover .travel-wrap { min-height: 0; }
   .travel-image { height: 68%; object-position: 93% 48%; }
   .travel-cover::after {
     background: linear-gradient(180deg, #031e2bed, #031e2b91 14%, transparent 24%, #06273333 34%, #062733dd 54%, var(--ink) 66%);
   }
-  .travel-copy { padding: clamp(134px, 24svh, 278px) 0 18px; }
+  .travel-header { padding-block: clamp(6px, 1.8svh, 16px); }
+  .travel-copy { padding: clamp(70px, calc(48svh - 180px), 278px) 0 18px; }
   .travel-copy h1 { font-size: 14vw; }
   .travel-copy p { width: 100%; margin: 20px 0 22px; font-size: .95rem; line-height: 1.55; }
   .travel-social { gap: 0; justify-content: space-between; }
@@ -172,34 +125,62 @@
   .travel-social a { border: none; }
   .travel-social a:first-child { padding: 0 12px; font-size: .78rem; margin-right: 2px; gap: 7px; }
   .travel-social a:first-child svg { width: 21px; }
-  .travel-logo { width: 53vw; }
-  .travel-nav { justify-content: space-between; gap: 8px; }
-  .travel-nav a { font-size: clamp(.7rem, 3.2vw, .875rem); }
-  .travel-foot { padding-bottom: 16px; }
-  .travel-foot a { font-size: .66rem; gap: 8px; }
+  .travel-logo { width: min(53vw, 270px); }
+  .travel-foot { padding: 0 0 max(16px, env(safe-area-inset-bottom)); }
   .travel-path { display: none; }
-  .travel-compass { width: 66px; }
-  .travel-notes { padding-block: 50px; }
-  .travel-notes h2 { font-size: clamp(2rem, 8.4vw, 3rem); }
-  .journey .materials { padding-top: 48px; }
+  .travel-compass { width: 58px; }
+  .journey + .legal {
+    width: calc(100% - 44px); gap: 6px; font-size: .69rem;
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 7px);
+  }
 }
 @media (max-width: 385px) {
   .journey { --measure: calc(100% - 32px); }
+  .journey + .legal { width: calc(100% - 32px); }
   .travel-social a:first-child { font-size: .75rem; padding: 0 10px; }
 }
 @media (max-width: 350px) {
+  .travel-copy { padding-top: 68px; }
+  .travel-copy p { margin: 13px 0 16px; font-size: .86rem; }
   .travel-social a:first-child { width: 100%; margin-bottom: 8px; }
   .travel-social { justify-content: space-evenly; }
+  .travel-compass { width: 44px; }
+  .journey + .legal { font-size: .625rem; bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 621px) and (max-height: 670px) {
+  .travel-header { padding-block: 8px; }
+  .travel-copy { padding-block: 14px; }
+  .travel-copy h1 { font-size: min(7.5vw, 12vh); }
+  .travel-copy p { margin: 12px 0 18px; font-size: .94rem; line-height: 1.45; }
+  .travel-foot { padding-bottom: 10px; }
+  .travel-path { max-width: 270px; }
+  .travel-compass { width: 54px; }
+  .journey + .legal { bottom: 15px; }
+}
+
+@media (min-width: 521px) and (max-height: 480px) and (orientation: landscape) {
+  .travel-header { padding-block: 2px; }
+  .travel-logo { width: 200px; }
+  .travel-image { height: 100%; object-position: 64% center; }
+  .travel-cover::after { background: linear-gradient(90deg, #031f2bf2, #042331bc 53%, transparent 92%); }
+  .travel-copy { padding: 6px 0; }
+  .travel-copy h1 { font-size: min(7vw, 11.5vh); }
+  .travel-copy p { margin: 8px 0 12px; font-size: .865rem; line-height: 1.4; width: min(36rem, 85%); }
+  .travel-social { justify-content: flex-start; gap: 5px; }
+  .travel-social a, .travel-social a:first-child { min-height: 44px; min-width: 44px; }
+  .travel-foot { padding-bottom: 6px; }
+  .travel-compass { width: 46px; }
+  .journey + .legal { bottom: 7px; }
 }
 
 /* Zgoda nie powinna kolidować ze skrótami do kanału ani z jego tekstem. */
+@media (max-width: 959px) {
+  .journey:has(~ .consent:not([hidden])) { padding-bottom: 190px; }
+}
 @media (min-width: 960px) {
   .journey ~ .consent { left: auto; right: 24px; width: min(41vw, 490px); transform: none; }
 }
 @media (max-width: 620px) {
   .journey ~ .consent { padding: 14px; font-size: .78rem; line-height: 1.4; }
   .journey ~ .consent .consent__actions { margin-top: 10px; }
-}
-@media (max-width: 375px) and (max-height: 780px) {
-  .travel-copy { padding-top: 136px; }
 }

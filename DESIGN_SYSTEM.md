@@ -93,10 +93,10 @@ Kids pokazuje 4 opublikowane filmy z serii „Gry, bajki i internet” z linkami
 Na stronie głównej poprzedni układ zastępuje okładka magazynu podróżniczego.
 Słowny logotyp KONTEKSTOWNIK ma wariant jasny na ciemnej panoramie. W ikonie przeglądarki
 i na ekranie telefonu jest pinezka z górami. Grafiki znajdują się w `public/brand/main/podroze*`.
-Kolory to granat morski #062733, papier #FFF7E4, zieleń #086558 i pomarańcz #FF8A00.
+Kolory to granat morski #062733, papier #FFF7E4 i pomarańcz #FF8A00.
 Montserrat uzupełnia kursywa Georgia z systemową szeryfową czcionką zastępczą.
 Na telefonie panorama zajmuje górę okładki, a tekst trafia na ciemne tło poniżej.
-Trzy notatki z tras zawierają wskazówki i odsyłacze do organizatorów.
-Pod nimi znajduje się całe archiwum, formularz, a następnie przejścia do Kids i Influ.
+Wersja startowa to sama okładka z wyborem języka, czterema profilami, kontaktem, polityką prywatności i ustawieniami cookies.
+Dotychczasowe adresy filmów działają niezależnie od listy na głównej.
 Treść i struktura są w `scripts/home-render.mjs`, style w `src/styles/home.css`.
 Strony poszczególnych materiałów, Kids i Influ zachowują własną identyfikację.

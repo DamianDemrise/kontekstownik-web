@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { loadMaterials, renderCovers, contentDir } from './scripts/materials.mjs';
-import { renderSection, renderPage, renderSitemap, forLang } from './scripts/materials-render.mjs';
+import { renderPage, renderSitemap, forLang } from './scripts/materials-render.mjs';
 
-import { renderHomeHero, renderTrips, renderChannels } from './scripts/home-render.mjs';
+import { renderHomeHero } from './scripts/home-render.mjs';
 import {prepareBrands, brandsPlugin, brandSitemapEntries} from './scripts/brands.mjs';
 
 const root = import.meta.dirname;
@@ -34,14 +34,8 @@ function materials(data) {
     transformIndexHtml(html, ctx) {
       const lang = { [resolve(root, 'index.html')]: 'pl', [resolve(root, 'en/index.html')]: 'en' }[ctx.filename];
       if (!lang) return html;
-      const { hint, section } = renderSection(data.items, lang);
       // Tylko strona główna. Starszy szablon head pozostaje bazą dla odrębnych marek.
       return html.replace('<!--home:hero-->', renderHomeHero(lang))
-        .replace('<!--home:trips-->', renderTrips(lang))
-        .replace('<!--home:channels-->', renderChannels(lang))
-        .replace('<!--materialy:hint-->', hint)
-        .replace('<!--materialy:section-->', section)
-        .replace('<footer class="legal">', '<footer class="legal legal--static">')
         .replace('content="#080D12"', 'content="#062733"')
         .replace('href="/favicon.svg"', 'href="/brand/main/podroze-k.svg"')
         .replace(/<link rel="icon" href="\/favicon-32.png"[^>]*>/, '')
