@@ -26,6 +26,7 @@ initTopicForms();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function startDecorations() {
+  if (document.querySelector('.journey')) return;
   import('./globe.js').then(({ initGlobe }) => {
     const canvas = document.querySelector('.globe__dots');
     if (canvas) initGlobe(canvas, { reducedMotion });
