@@ -10,8 +10,8 @@ const T = {
     locale: 'pl-PL', og: 'pl_PL', home: '/', privacy: '/polityka-prywatnosci/', base: '/materialy/',
     cats: CATEGORIES, cta: { youtube: 'Obejrzyj na YouTube', tiktok: 'Obejrzyj na TikToku' },
     newTab: ' (otwiera się w nowej karcie)', short: 'Skrót', full: 'Pełny materiał',
-    latest: 'Archiwum Kontekstownika', latestSub: 'Wcześniejsze filmy', more: 'Więcej materiałów', related: 'Ten temat w innych materiałach',
-    pillLabel: 'Archiwum', pillSr: '. Przewiń do archiwum', pillClose: 'Ukryj skrót do archiwum',
+    latest: 'Najnowsze materiały', latestSub: 'Oglądaj na YouTube lub TikToku', more: 'Więcej materiałów', related: 'Ten temat w innych materiałach',
+    pillLabel: 'Nowy materiał', pillSr: '. Przewiń do najnowszych materiałów', pillClose: 'Ukryj powiadomienie o nowym materiale',
     crumbs: 'Okruszki', crumbHome: 'Strona główna', crumbList: 'Materiały', asOf: 'Stan informacji:', sources: 'Źródła',
     share: 'Udostępnij', shareDone: 'Link skopiowany', shareFallback: 'Skopiuj link:', watchOn: 'Obejrzyj na', inPolish: '',
     privacyLink: 'Polityka prywatności', cookies: 'Ustawienia cookies', min: 'min',
@@ -34,8 +34,8 @@ const T = {
     locale: 'en', og: 'en_GB', home: '/en/', privacy: '/en/privacy-policy/', base: '/en/materials/',
     cats: CATEGORIES_EN, cta: { youtube: 'Watch on YouTube', tiktok: 'Watch on TikTok' },
     newTab: ' (opens in a new tab)', short: 'Short', full: 'Full video',
-    latest: 'Kontekstownik archive', latestSub: 'Earlier videos with English notes', more: 'More videos', related: 'This topic in other videos',
-    pillLabel: 'Archive', pillSr: '. Scroll to the archive', pillClose: 'Hide archive shortcut',
+    latest: 'Latest videos', latestSub: 'In Polish · watch on YouTube or TikTok', more: 'More videos', related: 'This topic in other videos',
+    pillLabel: 'New video', pillSr: '. Scroll to the latest videos', pillClose: 'Hide the new video notice',
     crumbs: 'Breadcrumbs', crumbHome: 'Home', crumbList: 'Videos', asOf: 'Information as of', sources: 'Sources',
     share: 'Share', shareDone: 'Link copied', shareFallback: 'Copy the link:', watchOn: 'Watch on', inPolish: 'The video is in Polish.',
     privacyLink: 'Privacy policy', cookies: 'Cookie settings', min: 'min',
@@ -110,12 +110,14 @@ export function card(m, lang) {
     `<p class="card__lead">${esc(txt(m, lang, 'lead'))}</p><div class="card__actions">${actions}</div></article></li>`;
 }
 
-function archivePill(count, lang) {
+function newPill(m, count, lang) {
   const t = T[lang];
+  const more = count > 1 ? ` <span class="new-pill__more">+${count - 1}</span>` : '';
   return `<div class="new-pill" data-new-pill hidden>` +
     `<a class="new-pill__link" href="#materialy" data-new-pill-link>` +
-    `<span class="new-pill__text"><span class="new-pill__label">${t.pillLabel} · ${count}</span>` +
-    `<span class="new-pill__title">${t.latestSub}</span></span>` +
+    `<img class="new-pill__thumb" src="${m._cover[480]}" alt="" width="1920" height="1080" decoding="async">` +
+    `<span class="new-pill__text"><span class="new-pill__label">${t.pillLabel}${more}</span>` +
+    `<span class="new-pill__title">${esc(txt(m, lang, 'title'))}</span></span>` +
     `<span class="new-pill__go" aria-hidden="true">↓</span>${sr(t.pillSr)}</a>` +
     `<button type="button" class="new-pill__close" data-new-pill-close aria-label="${t.pillClose}">×</button></div>`;
 }
@@ -155,15 +157,8 @@ function rating(m, lang, t) {
     `<p class="rate__status" role="status" aria-live="polite" data-rate-status></p></div>`;
 }
 
-const travelForm = {
-  pl: {topicTitle: 'Dokąd ruszyć dalej?', topicText: 'Podpowiedz nam miejsce i napisz, co Cię w nim ciekawi.',
-    topicPlaceholder: 'Dlaczego w Lizbonie windy jeżdżą po ulicach?', topicLabel: 'Twój pomysł na podróż'},
-  en: {topicTitle: 'Where next?', topicText: 'Tell us about a place and what you’d like to know about it.',
-    topicPlaceholder: 'Why do lifts run down the streets of Lisbon?', topicLabel: 'Your travel idea'},
-};
-
-export function topicCta(lang = 'pl', channels = false, home = false) {
-  const t = home ? { ...T[lang], ...travelForm[lang] } : T[lang];
+export function topicCta(lang = 'pl', channels = false) {
+  const t = T[lang];
   const id = `topic-${lang}`;
   return `<aside class="topic-cta" aria-labelledby="${id}-title"><div class="topic-cta__text">` +
     `<h2 class="topic-cta__title" id="${id}-title">${t.topicTitle}</h2><p>${t.topicText}</p></div>` +
@@ -200,19 +195,22 @@ function pager(t) {
     `<button type="button" class="mpager__btn" data-page-next>${t.next} <span aria-hidden="true">→</span></button></nav>`;
 }
 
+// Liczba najnowszych materiałów pokazywanych w pasie „Najnowsze” na stronie głównej PL; lista pod pasami zaczyna się od kolejnego.
+export const FEATURED = 3;
+
 export function renderSection(all, lang = 'pl') {
   const channels = lang === 'pl';
   const items = forLang(all, lang);
   if (!items.length) return { hint: '', section: '' };
   const t = T[lang];
   return {
-    hint: archivePill(items.length, lang),
-    section: `<section class="materials" id="materialy" aria-labelledby="materialy-title"><div class="materials__inner" id="najnowsze">` +
-      `<header class="materials__head" id="najnowsze-main"><h2 class="materials__title" id="materialy-title">${t.latest}</h2>` +
-      `<p class="materials__sub">${t.latestSub} · ${items.length}</p>` +
-      (lang === 'en' ? `<a class="travel-archive-pl" href="/#materialy" hreflang="pl">All ${forLang(all,'pl').length} videos in Polish →</a>` : '') + `</header>` +
+    // Przyklejony pasek o najnowszym materiale (pokazuje go new-pill.js; bez JS zostaje ukryty).
+    hint: newPill(items[0], items.length, lang),
+    section: `<section class="materials" id="materialy" aria-labelledby="materialy-title"><div class="materials__inner">` +
+      `<header class="materials__head"><h2 class="materials__title" id="materialy-title">${t.latest}</h2>` +
+      `<p class="materials__sub">${t.latestSub}</p></header>` +
       toolbar(items, t) +
-      `<ul class="materials__grid" data-mgrid>${items.map((m) => card(m, lang)).join('')}</ul>${pager(t)}${topicCta(lang, channels, true)}</div></section>`,
+      `<ul class="materials__grid" data-mgrid${channels ? ` data-featured="${FEATURED}"` : ''}>${items.map((m) => card(m, lang)).join('')}</ul>${pager(t)}${topicCta(lang, channels)}</div></section>`,
   };
 }
 
