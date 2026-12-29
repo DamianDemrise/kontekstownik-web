@@ -19,6 +19,7 @@ Hosting: GitHub Pages (push na `main` publikuje), domena i DNS w LH.pl. Działa 
 | `npm run verify-live` | kontrola publicznej strony: DNS, SSL, przekierowania, zasoby, linki |
 | `npm run materialy:check` | walidacja `content/materialy.json` i okładek |
 | `npm run build:przyklad` | build z przykładowymi materiałami (`content/przyklad/`) – tylko do podglądu |
+| `npm run rolki` | dopisuje nowe rolki z YouTube do portalu (`content/portal/README.md`) |
 | `npm run assets` | regeneracja danych globusa (rzadko) |
 
 Ikony i `og-image.jpg`: `node scripts/build-icons.mjs` (przy działającym `npm run preview`). Font: `scripts/subset-font.sh`.

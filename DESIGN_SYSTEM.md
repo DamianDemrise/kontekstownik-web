@@ -100,3 +100,10 @@ Wersja startowa to sama okładka z wyborem języka, czterema profilami, kontakte
 Dotychczasowe adresy filmów działają niezależnie od listy na głównej.
 Treść i struktura są w `scripts/home-render.mjs`, style w `src/styles/home.css`.
 Strony poszczególnych materiałów, Kids i Influ zachowują własną identyfikację.
+
+## Portal pod okładką (PL, od 29.12.2026)
+
+Sekcje na zmianę: papier #FFF7E4 z granatowym tekstem i granat #062733 z jasnym. Nagłówek sekcji: Montserrat 800 i jedno słowo
+kursywą Georgia, jak na okładce. Okładki rolek zawsze 9:16, pomarańczowe kółko oznacza film. Na telefonie rolki przesuwa się palcem w bok.
+Okładka główna jest niższa o 72 px, żeby było widać, że niżej jest ciąg dalszy. Zdjęcia spoza rolek mają podpis z autorem i licencją.
+Miejsce na ofertę wyjazdu istnieje w kodzie (`oferta` w pliku kierunku), ale bez danych nic nie wyświetla.
