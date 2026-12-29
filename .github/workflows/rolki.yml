@@ -1,0 +1,44 @@
+name: Nowe rolki z YouTube
+
+# Co dwie godziny w dzień sprawdza kanał. Gdy pojawi się nowa rolka: dopisuje ją, buduje stronę i publikuje.
+# Gdy nic nowego nie ma albo budowanie się nie uda, na stronie nic się nie zmienia.
+on:
+  schedule:
+    - cron: '17 5-21/2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rolki
+
+jobs:
+  rolki:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - name: Pobierz nowe rolki
+        run: npm run rolki
+      - name: Zbuduj, zapisz i opublikuj
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/portal/rolki.json public/okladki
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Nowe rolki z YouTube"
+          git push
+          # Zapis z automatu nie uruchamia publikacji sam, więc uruchamiamy ją wprost.
+          gh workflow run deploy.yml --ref main
