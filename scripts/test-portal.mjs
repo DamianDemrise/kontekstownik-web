@@ -1,4 +1,5 @@
 // Testy portalu na buildzie: każda podstrona, linki, filtry, zgoda, telefon i komputer. Wymaga `npm run preview`.
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { loadPortal, rozbierzOpis, zgadnijKraj, slugify } from './rolki.mjs';
 
@@ -15,6 +16,11 @@ check('nowa rolka bez metki trafia do kierunku', zgadnijKraj({ tytul: 'Coś', op
 check('adres bez polskich znaków i emoji', slugify('Żółta łódź 🚤 #Shorts') === 'zolta-lodz');
 check('adresy rolek są unikalne', new Set(p.rolki.map((r) => r.path)).size === p.rolki.length);
 check('każda rolka ma treść', p.rolki.every((r) => r.historia.length || r.rozwiniecie), p.rolki.filter((r) => !r.historia.length && !r.rozwiniecie).map((r) => r.id).join());
+
+// Wpisy blogowe: komplet pól, źródło w https, bez myślników i bez wpisów do nieistniejących rolek
+const blog = JSON.parse(readFileSync(new URL('../content/portal/blog.json', import.meta.url), 'utf8'));
+const zleWpisy = Object.entries(blog).filter(([id, b]) => !p.rolki.some((r) => r.id === id) || !b.sekcje?.length || b.sekcje.some((x) => !x.tytul || !x.tekst) || !b.ciekawostka || !b.zrodla?.length || b.zrodla.some((z) => !z.nazwa || !z.url.startsWith('https://')) || /[–—]/.test(JSON.stringify(b.sekcje) + b.ciekawostka)).map(([id]) => id);
+check(`wpisy blogowe: ${Object.keys(blog).length}`, !zleWpisy.length, zleWpisy.join());
 
 const browser = await chromium.launch({ executablePath: CHROME });
 const strony = p.kierunki.filter((k) => k.strona);
