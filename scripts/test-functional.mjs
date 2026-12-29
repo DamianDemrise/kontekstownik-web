@@ -38,7 +38,6 @@ const REJECTED = `localStorage.setItem('kontekstownik-consent', JSON.stringify({
     cards: [...document.querySelectorAll('.materials .card__main')].map(a => a.href),
     archived: document.querySelector('.materials__title')?.textContent,
     channelsAfter: document.querySelector('.travel-channels')?.getBoundingClientRect().top > innerHeight,
-    heroOnly: !document.querySelector('.journey a[href^="#"], .travel-notes, .travel-channels, [data-topic-form], [data-new-pill]'),
     height: document.querySelector('.travel-cover').getBoundingClientRect().height,
     viewport: innerHeight,
   }));
@@ -46,7 +45,8 @@ const REJECTED = `localStorage.setItem('kontekstownik-consent', JSON.stringify({
   check('działające odnośniki wewnętrzne', home.nav);
   hasArchive = home.cards.length > 0;
   if (!hasArchive) {
-    check('główna PL: pełna okładka bez pustych odnośników, boksów, kanałów i formularza', home.heroOnly && home.height >= home.viewport * .88);
+    check('główna PL: pełna okładka, pod nią portal', home.height >= home.viewport * .88 && await page.evaluate(() =>
+      document.querySelectorAll('#najnowsze .reel').length === 6 && document.querySelectorAll('#najlepsze .reel').length === 6 && document.querySelectorAll('.place').length > 4));
   } else {
     check('stopka z odnośnikami do trzech kanałów', home.channelsAfter && home.channels.join() === '/,/kids/,/influ/');
     check('trzy wskazówki podróżnicze ze źródłami', home.topics.join() === 'Kanał Elbląski,Wenecja,Madera' &&

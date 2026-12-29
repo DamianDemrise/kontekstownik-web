@@ -28,7 +28,8 @@ for (const [lang,html] of [['pl',main],['en',read('en/index.html')]]) {
     assert.ok(html.includes(`data-${['youtube','tiktok'].includes(id) ? 'platform' : 'social'}="${id}"`), `${lang}: missing ${id}`);
   }
   // Kontrola okładki. Testy kart i formularza w przeglądarce nadal obsługują rozbudowany wariant.
-  assert.doesNotMatch(html, /id="(?:materialy|trasy)"|data-topic-form|data-new-pill|data-channel=|href="#/);
+  assert.doesNotMatch(html, /id="(?:materialy|trasy)"|data-topic-form|data-new-pill|data-channel=/);
+  if (lang === 'en') assert.doesNotMatch(html, /href="#/, 'EN: sama okładka');
   assert.doesNotMatch(html, /href="\/(?:kids|influ)\//);
   for (const m of forLang(materials,lang)) {
     const path = lang === 'pl' ? `materialy/${m.slug}/` : `en/materials/${m.en.slug || m.slug}/`;
