@@ -45,6 +45,7 @@ function compass() {
     <text x="66" y="9">N</text><text x="66" y="130">S</text><text x="126" y="70">E</text><text x="6" y="70">W</text></g></svg>`;
 }
 
+// PL ma pod okładką portal, więc dostaje menu i zachętę do przewinięcia. EN zostaje samą okładką.
 export function renderHomeHero(lang) {
   const t = copy[lang];
   return `<section class="travel-cover" aria-labelledby="travel-heading">
@@ -52,6 +53,7 @@ export function renderHomeHero(lang) {
     <div class="travel-wrap">
     <header class="travel-header">
       <a href="${lang === 'pl' ? '/' : '/en/'}"><img class="travel-logo" src="/brand/main/podroze-logo.svg" width="1160" height="124" alt="KONTEKSTOWNIK"></a>
+      ${lang === 'pl' ? '<nav class="travel-nav" aria-label="Menu"><a href="#kierunki">Kierunki</a><a href="#najlepsze">Najlepsze</a><a href="/rolki/">Rolki</a></nav>' : ''}
       <nav class="lang" aria-label="${lang === 'pl' ? 'Język' : 'Language'}">${['pl','en'].map(l =>
         `<a href="${l === 'pl' ? '/' : '/en/'}" hreflang="${l}" lang="${l}"${lang === l ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav>
     </header>
@@ -61,6 +63,7 @@ export function renderHomeHero(lang) {
       ${socials(t)}
     </div>
     <div class="travel-foot">
+      ${lang === 'pl' ? '<a class="travel-next" href="#najnowsze"><span aria-hidden="true">↓</span>Zobacz najnowsze rolki</a>' : ''}
       <svg aria-hidden="true" viewBox="0 0 550 96" fill="none" stroke="currentColor" stroke-width="1.7" class="travel-path">
         <path d="M7 67C66 10 101 86 178 55S296 16 302 40 256 64 274 34 365 86 449 60L539 17" stroke-dasharray="5 6" stroke-linecap="round"/>
         <circle cx="7" cy="67" r="4" fill="currentColor"/><circle cx="539" cy="17" r="8"/><circle cx="539" cy="17" r="4" fill="#ff8a00" stroke="none"/></svg>

@@ -13,6 +13,7 @@ import '../styles/materials.css';
 import '../styles/brand-tokens.css';
 import '../styles/brands.css';
 import '../styles/home.css';
+import '../styles/portal.css';
 import { initConsent } from './consent.js';
 import { initNewPill } from './new-pill.js';
 import { initMaterialsTools } from './materials-tools.js';

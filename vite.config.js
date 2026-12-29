@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { loadMaterials, renderCovers, contentDir } from './scripts/materials.mjs';
 import { renderPage, renderSitemap, forLang } from './scripts/materials-render.mjs';
 
 import { renderHomeHero } from './scripts/home-render.mjs';
+import { loadPortal } from './scripts/rolki.mjs';
+import { portalSitemapEntries, renderHomeSections, renderPortalPages } from './scripts/portal-render.mjs';
 import {prepareBrands, brandsPlugin, brandSitemapEntries} from './scripts/brands.mjs';
 
 const root = import.meta.dirname;
@@ -28,14 +30,30 @@ async function prepareMaterials() {
   return { items, covers, inputs };
 }
 
-function materials(data) {
+// Portal podróżniczy: /rolki/, /rolki/<slug>/ i strony kierunków (np. /egipt/). Generowane, w .gitignore.
+function preparePortal() {
+  const portal = loadPortal();
+  const inputs = {};
+  const szablon = readFileSync(resolve(root, 'index.html'), 'utf8');
+  rmSync(resolve(root, 'rolki'), { recursive: true, force: true });
+  for (const { path, html } of renderPortalPages(szablon, portal)) {
+    const dir = resolve(root, `.${path}`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(resolve(dir, 'index.html'), html);
+    inputs[`portal${path.replaceAll('/', '-')}`] = resolve(dir, 'index.html');
+  }
+  return { portal, inputs };
+}
+
+function materials(data, portal) {
   return {
     name: 'kontekstownik-materialy',
     transformIndexHtml(html, ctx) {
       const lang = { [resolve(root, 'index.html')]: 'pl', [resolve(root, 'en/index.html')]: 'en' }[ctx.filename];
       if (!lang) return html;
       // Tylko strona główna. Starszy szablon head pozostaje bazą dla odrębnych marek.
-      return html.replace('<!--home:hero-->', renderHomeHero(lang))
+      if (lang === 'pl') html = html.replace('<main class="journey">', '<main class="journey journey--portal">').replace('<footer class="legal">', '<footer class="legal legal--static">');
+      return html.replace('<!--home:hero-->', renderHomeHero(lang) + (lang === 'pl' ? renderHomeSections(portal) : ''))
         .replace('content="#080D12"', 'content="#062733"')
         .replace('href="/favicon.svg"', 'href="/brand/main/podroze-k.svg"')
         .replace(/<link rel="icon" href="\/favicon-32.png"[^>]*>/, '')
@@ -44,7 +62,7 @@ function materials(data) {
     },
     async generateBundle() {
       for (const c of data.covers) this.emitFile({ type: 'asset', fileName: c.fileName, source: await c.render() });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap(data.items).replace('</urlset>', brandSitemapEntries() + '</urlset>') });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap(data.items).replace('</urlset>', portalSitemapEntries(portal) + brandSitemapEntries() + '</urlset>') });
     },
     configureServer(server) {
       // dev: zmiana w content/ wymaga restartu serwera (strony generowane przy starcie)
@@ -61,9 +79,10 @@ function materials(data) {
 
 export default defineConfig(async () => {
   const data = await prepareMaterials();
+  const { portal, inputs: portalInputs } = preparePortal();
   const brandInputs = prepareBrands(root);
   return {
-    plugins: [materials(data), brandsPlugin()],
+    plugins: [materials(data, portal), brandsPlugin()],
     build: {
       outDir: 'dist',
       emptyOutDir: true,
@@ -76,6 +95,7 @@ export default defineConfig(async () => {
           en: resolve(root, 'en/index.html'),
           enPrivacy: resolve(root, 'en/privacy-policy/index.html'),
           ...data.inputs,
+          ...portalInputs,
           ...brandInputs,
         },
       },

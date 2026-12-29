@@ -13,3 +13,11 @@ deploy.env
 # Brand pages generated from the shared home shell by scripts/brands.mjs
 /kids/
 /influ/
+
+# Portal: strony generowane przez scripts/portal-render.mjs
+/rolki/
+/egipt/
+/japonia/
+/norwegia/
+/tajlandia/
+/madera/
