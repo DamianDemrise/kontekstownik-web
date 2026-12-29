@@ -72,6 +72,7 @@ export function loadPortal() {
   const { odczyt, rolki } = json('rolki.json');
   const metki = json('metki.json');
   const historie = json('historie.json');
+  const blog = json('blog.json');
   const kierunki = json('kierunki.json');
   const lista = rolki.filter((r) => r.jezyk !== 'en').map((r) => {
     const m = metki[r.id] || {};
@@ -80,7 +81,7 @@ export function loadPortal() {
     if (m.opis) opis.historia = [m.opis];
     return {
       ...r, ...opis, kraj, temat: m.temat || null,
-      tytul: czystyTytul(r.tytul), rozwiniecie: historie[r.id] || null,
+      tytul: czystyTytul(r.tytul), rozwiniecie: historie[r.id] || null, blog: blog[r.id] || null,
       miejsce: m.miejsce || kierunki.find((k) => k.id === kraj)?.nazwa || '',
       path: `/rolki/${r.slug}/`, okladka: `/okladki/${r.id}.webp`, url: `https://www.youtube.com/shorts/${r.id}`,
     };

@@ -110,7 +110,8 @@ function renderRolka(szablon, p, r) {
   const podobne = [...new Set([...p.rolki.filter((x) => r.kraj && x.kraj === r.kraj), ...p.rolki.filter((x) => r.temat && x.temat === r.temat), ...p.rolki])]
     .filter((x) => x.id !== r.id).slice(0, 4);
   const roz = r.rozwiniecie;
-  const wszystkieZrodla = roz ? '' : r.zrodla.length ? `<p class="sources"><strong>Źródła:</strong> ${zrodla(r.zrodla)}</p>` : '';
+  const lista = [...r.zrodla, ...(r.blog?.zrodla || [])].filter((z, i, t) => t.findIndex((x) => (x.url || x.nazwa) === (z.url || z.nazwa)) === i);
+  const wszystkieZrodla = roz || !lista.length ? '' : `<p class="sources"><strong>Źródła:</strong> ${zrodla(lista)}</p>`;
   return strona(szablon, {
     path: r.path, title: `${r.tytul} | KONTEKSTOWNIK`, desc: skrot(opisRolki(r)) || r.tytul,
     dane: [{
@@ -130,6 +131,8 @@ function renderRolka(szablon, p, r) {
           ${roz ? '' : r.historia.map((t) => `<p>${esc(t)}</p>`).join('')}
           ${roz ? roz.sekcje.map((s) => `<h2>${esc(s.tytul)}</h2><p>${esc(s.tekst)}</p><p class="sources"><strong>Źródła:</strong> ${zrodla(s.zrodla)}</p>`).join('') : ''}
           ${roz?.rekonstrukcja ? `<p class="note">${esc(roz.rekonstrukcja)}</p>` : ''}
+          ${r.blog ? `${r.blog.sekcje.map((s) => `<h2>${esc(s.tytul)}</h2><p>${esc(s.tekst)}</p>`).join('')}
+          <aside class="did-you-know"><h2>Ciekawostka</h2><p>${esc(r.blog.ciekawostka)}</p></aside>` : ''}
           ${wszystkieZrodla}
           <p class="story__cta">${przyciskFilmu(r)}${kierunek?.strona ? `<a class="more" href="/${kierunek.id}/">Więcej: ${esc(kierunek.nazwa)}</a>` : ''}</p>
           ${r.autorzy.length ? `<details class="credits"><summary>Autorzy zdjęć i nagrań</summary>${r.autorzy.map((a) => `<p>${zLinkami(a)}</p>`).join('')}</details>` : ''}

@@ -7,6 +7,7 @@
 | `kierunki.json` | lista kierunków i słowa, po których nowa rolka sama do nich trafia | ręcznie |
 | `egipt.json` | treść strony kierunku (wzór dla kolejnych, włącza ją `"strona": true`) | ręcznie |
 | `historie.json` | rozwinięcie wybranej rolki, ze źródłem pod każdym akapitem | ręcznie |
+| `blog.json` | wpis blogowy pod rolką: akapity z tytułami, ciekawostka, źródła (klucz to id filmu na YouTube) | ręcznie |
 
 Nowa rolka: `npm run rolki`, potem `npm run build`. Historia, źródła („Fakty: …”, „Źródła: …”) i autorzy zdjęć pochodzą z opisu na YouTube.
 Rolki po angielsku i polityczne są pomijane. Zdjęcia wyłącznie z prawem użycia, z autorem i licencją.
