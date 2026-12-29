@@ -1,0 +1,20 @@
+[
+ {"id": "egipt", "nazwa": "Egipt", "zajawka": "Piramidy bez białej skóry i świątynia pocięta na bloki", "okladka": "cy0Wdi8gc5o", "slowa": "egip|cheops|giza|\\bkair", "strona": true},
+ {"id": "japonia", "nazwa": "Japonia", "zajawka": "Superekspresy, automaty i małpy w gorącej kąpieli", "okladka": "wiG88rCbETQ", "slowa": "japo|tokio|osak|kioto", "strona": true},
+ {"id": "norwegia", "nazwa": "Norwegia", "zajawka": "Lustra ściągające słońce i bank nasion w górze", "okladka": "qLBi4QABiyY", "slowa": "norweg|spitsberg|svalbard|troms|oslo", "kadr": "50% 100%", "strona": true},
+ {"id": "tajlandia", "nazwa": "Tajlandia", "zajawka": "Pociąg przez środek targu i makaron podany dwa razy", "okladka": "Gm8eL-RCGx0", "slowa": "tajland|bangkok|phuket|phi phi|chiang", "strona": true},
+ {"id": "madera", "nazwa": "Madera", "zajawka": "Sanki na asfalcie i lotnisko na 180 filarach", "okladka": "TUyUdpex-Rs", "slowa": "mader|funchal", "strona": true},
+ {"id": "islandia", "nazwa": "Islandia", "zajawka": "Chleb pieczony w ziemi i święta z książkami", "okladka": "BAtUv6Dmi6M", "slowa": "islandi|islandzk"},
+ {"id": "usa", "nazwa": "USA", "zajawka": "Para z ulic Nowego Jorku i wędrujące kamienie", "okladka": "FOesMnopWlU", "slowa": "nowy jork|nowego jorku|\\busa\\b|hawaj|yellowstone|kaliforni"},
+ {"id": "szwecja", "nazwa": "Szwecja", "zajawka": "Okręt, który zatonął na starcie, i hotel z lodu", "okladka": "dQLnzZD7AeY", "slowa": "szwe[cd]|sztokholm|kirun", "kadr": "50% 95%"},
+ {"id": "wlochy", "nazwa": "Włochy", "zajawka": "Wenecja od strony kanału, nie pocztówki", "okladka": "7kwPNQcKP8g", "slowa": "włoch|wenec|neapol|rzym"},
+ {"id": "wielka-brytania", "nazwa": "Wielka Brytania", "zajawka": "Winda dla łodzi i samoloty lądujące na plaży", "okladka": "Gy5LU4vPTBA", "slowa": "szkoc|\\bwali|angli|londyn|bryta"},
+ {"id": "holandia", "nazwa": "Holandia", "zajawka": "Domy na czubku i drzwi na granicy państw", "okladka": "4j6dcPbH4js", "slowa": "holand|amsterdam|roter|rotter"},
+ {"id": "szwajcaria", "nazwa": "Szwajcaria", "zajawka": "Czerwone pociągi, spirale i wiadukty", "okladka": "HXbCbvTkDFo", "slowa": "szwajcar"},
+ {"id": "francja", "nazwa": "Francja", "zajawka": "Wieża Eiffla na rozbiórkę i droga pod wodą", "okladka": "8kidqKtwFKI", "slowa": "franc[ju]|paryż"},
+ {"id": "finlandia", "nazwa": "Finlandia", "zajawka": "Renifer ukryty w planie miasta i zasady sauny", "okladka": "xd44KQAKo10", "slowa": "finland|fińsk|laponi"},
+ {"id": "wyspy-owcze", "nazwa": "Wyspy Owcze", "zajawka": "Jezioro nad oceanem i rondo pod Atlantykiem", "okladka": "08vapfHu5IE", "slowa": "wysp(y|ach) owcz"},
+ {"id": "singapur", "nazwa": "Singapur", "zajawka": "Wodospad na lotnisku i guma z apteki", "okladka": "ndoE0VZmzsw", "slowa": "singapur"},
+ {"id": "chiny", "nazwa": "Chiny", "zajawka": "Schody ruchome na 80 pięter i stuletnie jajko", "okladka": "iAxXQpSu6Ks", "slowa": "chiny|chinach|chińsk"},
+ {"id": "portugalia", "nazwa": "Portugalia", "zajawka": "Nietoperze w bibliotece i obiad z wulkanu", "okladka": "n-o8ifzobuc", "slowa": "portugal|azor|lizbon"}
+]

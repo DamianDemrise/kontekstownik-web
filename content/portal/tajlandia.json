@@ -1,0 +1,122 @@
+{
+ "tytul": "Tajlandia",
+ "akcent": "z kontekstem",
+ "opis": "Pociąg jadący przez środek targu. Stolica z najdłuższą nazwą świata. I plaża, którą trzeba było zamknąć, żeby odżyła.",
+ "seo": "Tajlandia z kontekstem: pełna nazwa Bangkoku, zatoka Maya, święto Songkran i zasady wjazdu dla Polaków. Rolki, ciekawostki i źródła.",
+ "hero": {
+  "src": "/kierunki/tajlandia/hero.webp",
+  "maly": "/kierunki/tajlandia/hero-960.webp",
+  "og": "/kierunki/tajlandia/og.jpg",
+  "alt": "Skalne ściany wyspy Phi Phi Leh widziane z wody",
+  "autor": "Christophe95, CC BY-SA 4.0, kadr",
+  "url": "https://commons.wikimedia.org/wiki/File:Ko_Phi_Phi_Le_1.jpg"
+ },
+ "liczby": [
+  {
+   "liczba": "168 liter",
+   "opis": "ma pełna nazwa Bangkoku w zapisie łacińskim"
+  },
+  {
+   "liczba": "prawie 4 lata",
+   "opis": "zatoka Maya była zamknięta dla turystów"
+  },
+  {
+   "liczba": "30 dni",
+   "opis": "może zostać turysta z Polski bez wizy"
+  }
+ ],
+ "ciekawostki": [
+  {
+   "tytul": "Stolica z rekordem w nazwie",
+   "tekst": "Tajowie mówią na Bangkok Krung Thep. To początek ceremonialnej nazwy, która w zapisie łacińskim ma 168 liter. Księga Rekordów Guinnessa uznaje ją za najdłuższą nazwę miejsca na świecie.",
+   "foto": {
+    "src": "/kierunki/tajlandia/wat-arun.webp",
+    "alt": "Świątynia Wat Arun w Bangkoku po zmroku",
+    "szer": 900,
+    "wys": 600,
+    "autor": "กสิณธร ราชโอรส, CC BY-SA 4.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:(2022)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%93%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3_%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%AD%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_Wat_Arun_(23).jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Guinness World Records",
+     "url": "https://www.guinnessworldrecords.com/world-records/67273-longest-place-name"
+    }
+   ]
+  },
+  {
+   "tytul": "Plaża, która dostała wolne",
+   "tekst": "Zatoka Maya na Phi Phi Leh zasłynęła dzięki filmowi „Niebiańska plaża”. Tłumy zniszczyły większość rafy, więc w 2018 roku ją zamknięto. Otwarto ją ponownie na początku 2022 roku, z limitem gości.",
+   "foto": {
+    "src": "/kierunki/tajlandia/phi-phi.webp",
+    "alt": "Zielony brzeg wyspy Phi Phi Leh",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Diego Delso, CC BY-SA 3.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Isla_Phi_Phi_Lay,_Tailandia,_2013-08-19,_DD_22.JPG"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Wikipedia, Maya Bay",
+     "url": "https://en.wikipedia.org/wiki/Maya_Bay"
+    }
+   ]
+  },
+  {
+   "tytul": "Nowy Rok z wodą",
+   "tekst": "Songkran, tajski Nowy Rok, wypada w połowie kwietnia. Polewanie wodą oznacza oczyszczenie, szacunek i życzenie szczęścia. Od 2023 roku święto jest na liście niematerialnego dziedzictwa UNESCO.",
+   "foto": {
+    "src": "/kierunki/tajlandia/songkran.webp",
+    "alt": "Ludzie polewają się wodą podczas Songkran w Ayutthayi",
+    "szer": 900,
+    "wys": 600,
+    "autor": "JJ Harrison, CC BY-SA 3.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Songkran_10_-_Ayutthaya.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "UNESCO",
+     "url": "https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719"
+    }
+   ]
+  }
+ ],
+ "praktyczne": {
+  "stan": "2026-12-29",
+  "punkty": [
+   {
+    "tytul": "Paszport",
+    "tekst": "Musi być ważny co najmniej 6 miesięcy od dnia wjazdu i mieć 2 wolne strony. Uszkodzony może oznaczać odmowę wjazdu.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/TH"
+    }
+   },
+   {
+    "tytul": "Wjazd",
+    "tekst": "Turystycznie do 30 dni bez wizy. Przed granicą wypełnij Thailand Digital Arrival Card. Oficjalny formularz jest bezpłatny.",
+    "zrodlo": {
+     "nazwa": "tdac.immigration.go.th",
+     "url": "https://tdac.immigration.go.th/arrival-card/"
+    }
+   },
+   {
+    "tytul": "Bezpieczeństwo",
+    "tekst": "MSZ zaleca w całym kraju szczególną ostrożność. Odradza podróże na południe do Pattani, Yala, Narathiwat i Songkhla oraz na pogranicze z Kambodżą.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/TH"
+    }
+   },
+   {
+    "tytul": "W świątyni",
+    "tekst": "Zakryj ramiona i kolana. Pozując do zdjęć, zachowaj szacunek dla symboli religijnych.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/TH"
+    }
+   }
+  ]
+ },
+ "oferta": null
+}

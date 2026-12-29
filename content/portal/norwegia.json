@@ -1,0 +1,114 @@
+{
+ "tytul": "Norwegia",
+ "akcent": "z kontekstem",
+ "opis": "Miasto, które zamówiło sobie słońce. Nasiona schowane w górze za kołem podbiegunowym. I wybrzeże dłuższe niż dwa okrążenia Ziemi.",
+ "seo": "Norwegia z kontekstem: lustra w Rjukan, bank nasion na Svalbardzie, spanie pod namiotem i zasady wjazdu. Rolki, ciekawostki i źródła.",
+ "hero": {
+  "src": "/kierunki/norwegia/hero.webp",
+  "maly": "/kierunki/norwegia/hero-960.webp",
+  "og": "/kierunki/norwegia/og.jpg",
+  "alt": "Domy rybackie w Reine na Lofotach o zachodzie słońca",
+  "autor": "Ximonic (Simo Räsänen), CC BY-SA 4.0, kadr",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_of_Reine_by_Gravdalsbukta,_Moskenes,_Nordland,_Norway,_2022_June.jpg"
+ },
+ "liczby": [
+  {
+   "liczba": "100 915 km",
+   "opis": "ma norweskie wybrzeże liczone razem z fiordami i wyspami"
+  },
+  {
+   "liczba": "100 lat",
+   "opis": "minęło od pomysłu na lustro w Rjukan do jego odsłonięcia"
+  },
+  {
+   "liczba": "ponad 1,4 mln",
+   "opis": "próbek nasion leży w banku na Svalbardzie"
+  }
+ ],
+ "ciekawostki": [
+  {
+   "tytul": "Pomysł, który czekał sto lat",
+   "tekst": "Lustro oświetlające rynek w Rjukan wymyślił już w 1913 roku księgowy Oscar Kittilsen. Wtedy brakowało techniki. Trzy sterowane komputerem lustra odsłonięto dopiero w 2013 roku.",
+   "foto": {
+    "src": "/kierunki/norwegia/rjukan.webp",
+    "alt": "Rynek w Rjukan latem",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Helge Høifødt, CC BY-SA 4.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Torget_p%C3%A5_Rjukan.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Visit Rjukan",
+     "url": "https://visitrjukan.com/en/things-to-do/the-sun-mirror/"
+    }
+   ]
+  },
+  {
+   "tytul": "Wybrzeże na dwa okrążenia Ziemi",
+   "tekst": "Sam stały ląd z fiordami i zatokami daje prawie 29 tysięcy kilometrów brzegu. Po doliczeniu wysp wychodzi ponad 100 tysięcy. Równik ma około 40 tysięcy.",
+   "foto": {
+    "src": "/kierunki/norwegia/reine.webp",
+    "alt": "Góra nad wodą w Reine na Lofotach",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Ximonic (Simo Räsänen), CC BY-SA 3.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Hammarskaftet_at_Reine,_Lofoten,_Norway,_2015_September.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Wikipedia, Coastline of Norway",
+     "url": "https://en.wikipedia.org/wiki/Coastline_of_Norway"
+    }
+   ]
+  },
+  {
+   "tytul": "Natura dla każdego, zgodnie z prawem",
+   "tekst": "Allemannsretten to prawo do korzystania z przyrody bez względu na to, czyja jest ziemia. Na terenach nieuprawnych możesz chodzić, pływać i rozbić namiot bez pytania właściciela. Miejscami są wyjątki, więc czytaj tablice.",
+   "foto": {
+    "src": "/kierunki/norwegia/lofoty.webp",
+    "alt": "Zimowe góry i suszarnie ryb w Reine",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Christoph Strässler, CC BY-SA 2.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Loaded_Drying_Racks_for_Stockfish_at_Reine,_Lofoten,_Norway.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Visit Norway",
+     "url": "https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/right-of-access/"
+    }
+   ]
+  }
+ ],
+ "praktyczne": {
+  "stan": "2026-12-29",
+  "punkty": [
+   {
+    "tytul": "Dokument",
+    "tekst": "Wystarczy dowód osobisty albo paszport, ważny przez cały pobyt. Wizy nie potrzebujesz.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/NO"
+    }
+   },
+   {
+    "tytul": "Zdrowie",
+    "tekst": "Zabierz kartę EKUZ. MSZ radzi też dokupić prywatne ubezpieczenie na droższe leczenie.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/NO"
+    }
+   },
+   {
+    "tytul": "Namiot",
+    "tekst": "Rozstaw go co najmniej 150 metrów od domów i chat. W jednym miejscu możesz zostać do dwóch nocy, chyba że lokalne przepisy mówią inaczej.",
+    "zrodlo": {
+     "nazwa": "Norweskie Towarzystwo Turystyczne DNT",
+     "url": "https://www.dnt.no/en/About-DNT/english/need-to-know-about-norwegian-outdoor-life/the-public-right-of-access/"
+    }
+   }
+  ]
+ },
+ "oferta": null
+}

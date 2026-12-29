@@ -1,0 +1,122 @@
+{
+ "tytul": "Madera",
+ "akcent": "z kontekstem",
+ "opis": "Wiklinowe sanki na asfalcie, lotnisko na filarach i las, jaki miliony lat temu rósł na południu Europy.",
+ "seo": "Madera z kontekstem: las wawrzynowy, lewady, lotnisko na filarach i rezerwacja szlaków. Rolki, ciekawostki i źródła.",
+ "hero": {
+  "src": "/kierunki/madera/hero.webp",
+  "maly": "/kierunki/madera/hero-960.webp",
+  "og": "/kierunki/madera/og.jpg",
+  "alt": "Stare drzewa wawrzynowe we Fanal na Maderze, nad nimi nadciąga mgła",
+  "autor": "Gerda Arendt, CC0, kadr",
+  "url": "https://commons.wikimedia.org/wiki/File:Fanal,_Madeira,_group_of_laurel_trees_with_mist_coming_in.jpg"
+ },
+ "liczby": [
+  {
+   "liczba": "ok. 90%",
+   "opis": "lasu wawrzynowego na Maderze to według UNESCO las pierwotny"
+  },
+  {
+   "liczba": "76",
+   "opis": "gatunków roślin z tego lasu rośnie tylko na Maderze"
+  },
+  {
+   "liczba": "180",
+   "opis": "filarów podtrzymuje przedłużony pas lotniska"
+  }
+ ],
+ "ciekawostki": [
+  {
+   "tytul": "Las sprzed milionów lat",
+   "tekst": "Takie lasy wawrzynowe pokrywały południe Europy 15 do 40 milionów lat temu. Dziś zostały na Maderze, Azorach i Wyspach Kanaryjskich. Ten na Maderze jest największy i od 1999 roku należy do światowego dziedzictwa.",
+   "foto": {
+    "src": "/kierunki/madera/fanal.webp",
+    "alt": "Drzewa wawrzynowe we mgle we Fanal",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Gerda Arendt, CC0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Fanal,_Madeira,_misty_laurel_grove_near_sunset.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "UNESCO",
+     "url": "https://whc.unesco.org/en/list/934/"
+    }
+   ]
+  },
+  {
+   "tytul": "Kanały, którymi się spaceruje",
+   "tekst": "Lewady to wąskie kanały, którymi osadnicy prowadzili wodę przez las i strome zbocza. Wzdłuż nich biegną ścieżki. Dzięki nim możesz wejść w las, przez który inaczej trudno się przedrzeć.",
+   "foto": {
+    "src": "/kierunki/madera/levada.webp",
+    "alt": "Leśna ścieżka na szlaku Levada das 25 Fontes",
+    "szer": 900,
+    "wys": 600,
+    "autor": "anagh, CC BY-SA 3.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Levada_25_Fontes,_Madeira,_Portugal,_June-July_2011_-_panoramio_(2).jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "UNESCO",
+     "url": "https://whc.unesco.org/en/list/934/"
+    }
+   ]
+  },
+  {
+   "tytul": "Pas startowy, pod którym jeżdżą auta",
+   "tekst": "Na wydłużenie pasa zabrakło płaskiego lądu. Zbudowano więc platformę, częściowo nad oceanem, i oparto ją na 180 filarach. Pod spodem biegnie droga.",
+   "foto": {
+    "src": "/kierunki/madera/lotnisko.webp",
+    "alt": "Rzędy filarów pod pasem lotniska na Maderze",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Allie_Caulfield, CC BY 2.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Filas_de_pilares_sob_a_pista_do_Aeroporto_da_Madeira_em_2011_(5546808404).jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Wikipedia, Madeira Airport",
+     "url": "https://en.wikipedia.org/wiki/Madeira_Airport"
+    }
+   ]
+  }
+ ],
+ "praktyczne": {
+  "stan": "2026-12-29",
+  "punkty": [
+   {
+    "tytul": "Dokument",
+    "tekst": "Madera to Portugalia. Wystarczy ważny dowód osobisty albo paszport.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/PT"
+    }
+   },
+   {
+    "tytul": "Szlaki",
+    "tekst": "Od 1 stycznia 2026 na oznakowane szlaki PR trzeba się wcześniej zapisać w serwisie SIMplifica. Większość kosztuje 4,50 euro, a przejście z Pico do Areeiro na Pico Ruivo 10,50 euro.",
+    "zrodlo": {
+     "nazwa": "Visit Madeira",
+     "url": "https://visitmadeira.com/en/blog/visit-madeira/everything-you-need-to-know-about-hiking-in-madeira-in-2026/"
+    }
+   },
+   {
+    "tytul": "Ocean",
+    "tekst": "Uważaj też na brzegu. MSZ ostrzega, że wysokie fale są groźne nawet dla osób, które nie wchodzą do wody.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/PT"
+    }
+   },
+   {
+    "tytul": "Zdrowie",
+    "tekst": "Weź kartę EKUZ. Dzięki niej dostaniesz nagłą pomoc w publicznym szpitalu.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/PT"
+    }
+   }
+  ]
+ },
+ "oferta": null
+}

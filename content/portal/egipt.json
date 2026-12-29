@@ -1,0 +1,130 @@
+{
+ "tytul": "Egipt",
+ "akcent": "z kontekstem",
+ "opis": "Piramida, która straciła białą skórę. Dziennik człowieka, który woził do niej kamienie. I świątynia, którą pocięto na bloki, żeby ją uratować.",
+ "seo": "Egipt z kontekstem: co stało się z białą okładziną piramidy Cheopsa, kto woził kamienie do Gizy i co sprawdzić przed wyjazdem. Rolki, ciekawostki i źródła.",
+ "hero": {
+  "src": "/kierunki/egipt/giza.webp",
+  "maly": "/kierunki/egipt/giza-960.webp",
+  "alt": "Piramidy Cheopsa i Chefrena w Gizie. Na szczycie bliższej widać resztki gładkiej okładziny.",
+  "autor": "Jorge Láscar, CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Cheops_behind_Chephren_(14772280566).jpg",
+  "og": "/kierunki/egipt/og.jpg"
+ },
+ "liczby": [
+  {
+   "liczba": "ok. 3800 lat",
+   "opis": "tyle piramida Cheopsa była najwyższą budowlą świata"
+  },
+  {
+   "liczba": "ok. 146 m",
+   "opis": "miała piramida Cheopsa, kiedy ją ukończono"
+  },
+  {
+   "liczba": "ponad 1000",
+   "opis": "bloków powstało z pociętych świątyń w Abu Simbel"
+  }
+ ],
+ "ciekawostki": [
+  {
+   "tytul": "Dziennik człowieka, który woził kamienie",
+   "tekst": "W 2013 roku w jaskiniach Wadi al-Dżarf nad Morzem Czerwonym odnaleziono papirusy sprzed około 4500 lat. Inspektor Merer notował w nich, jak jego ekipa wozi łodziami wapień z Tury do Gizy. Jeden kurs tam i z powrotem trwał około czterech dni.",
+   "foto": {
+    "src": "/kierunki/egipt/cheops.webp",
+    "alt": "Piramida Cheopsa, do której płynął wapień z Tury",
+    "szer": 900,
+    "wys": 588,
+    "autor": "Jorge Láscar, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_(Pyramid_of_Cheops_or_Khufu)_(14797814994).jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "National Geographic",
+     "url": "https://www.nationalgeographic.com/premium/article/red-sea-scrolls-pyramids-egypt"
+    },
+    {
+     "nazwa": "Wikipedia, Diary of Merer",
+     "url": "https://en.wikipedia.org/wiki/Diary_of_Merer"
+    }
+   ]
+  },
+  {
+   "tytul": "Biała czapka, którą widać do dziś",
+   "tekst": "Chcesz zobaczyć, jak wyglądały gładkie ściany? Spójrz na szczyt piramidy Chefrena, sąsiadki Cheopsa. Została tam część pierwotnej okładziny. Dlatego wygląda, jakby ktoś nałożył jedną piramidę na drugą.",
+   "foto": {
+    "src": "/kierunki/egipt/chefren.webp",
+    "alt": "Szczyt piramidy Chefrena z zachowaną okładziną",
+    "szer": 900,
+    "wys": 602,
+    "autor": "Vincent Brown, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Khafre%27s_Casing_(31069966033).jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Live Science",
+     "url": "https://www.livescience.com/how-egyptian-pyramids-originally-looked"
+    }
+   ]
+  },
+  {
+   "tytul": "Świątynia, która się przeprowadziła",
+   "tekst": "Po budowie tamy w Asuanie świątynie Ramzesa II w Abu Simbel znalazłyby się pod wodą. Pocięto je więc na ponad tysiąc bloków i złożono wyżej. Otwarto je w nowym miejscu 22 września 1968 roku.",
+   "foto": {
+    "src": "/kierunki/egipt/abu-simbel.webp",
+    "alt": "Wielka Świątynia w Abu Simbel",
+    "szer": 900,
+    "wys": 675,
+    "autor": "Olaf Tausch, domena publiczna",
+    "url": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Tempel_(Abu_Simbel)_31.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "National Geographic",
+     "url": "https://www.nationalgeographic.com/history/history-magazine/article/egyptian-temples-excavation-abu-simbel"
+    },
+    {
+     "nazwa": "UNESCO",
+     "url": "https://whc.unesco.org/en/list/88/"
+    }
+   ]
+  }
+ ],
+ "praktyczne": {
+  "stan": "2026-12-29",
+  "punkty": [
+   {
+    "tytul": "Paszport",
+    "tekst": "Musi być ważny jeszcze co najmniej 6 miesięcy. Tak podaje Ambasada RP w Kairze w komunikacie z 28 lutego 2026.",
+    "zrodlo": {
+     "nazwa": "gov.pl",
+     "url": "https://www.gov.pl/web/egipt/komunikat5"
+    }
+   },
+   {
+    "tytul": "Opłaty przy wjeździe",
+    "tekst": "Według tego samego komunikatu zapłacisz tylko gotówką i tylko w dolarach. Kwota zależy od lotniska i się zmienia, więc sprawdź ją tuż przed wylotem.",
+    "zrodlo": {
+     "nazwa": "gov.pl",
+     "url": "https://www.gov.pl/web/egipt/komunikat5"
+    }
+   },
+   {
+    "tytul": "Piramidy w Gizie",
+    "tekst": "Teren jest otwarty codziennie od 7:00 do 17:00. Bilet za 700 funtów egipskich obejmuje teren, ale nie wejście do środka piramid.",
+    "zrodlo": {
+     "nazwa": "Ministerstwo Turystyki i Starożytności Egiptu",
+     "url": "https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau/"
+    }
+   },
+   {
+    "tytul": "Bezpieczeństwo",
+    "tekst": "Przed wyjazdem przeczytaj aktualne ostrzeżenia i zgłoś podróż w systemie Odyseusz.",
+    "zrodlo": {
+     "nazwa": "odyseusz.gov.pl",
+     "url": "https://odyseusz.gov.pl/"
+    }
+   }
+  ]
+ },
+ "oferta": null
+}

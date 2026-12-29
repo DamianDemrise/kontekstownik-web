@@ -1,0 +1,126 @@
+{
+ "tytul": "Japonia",
+ "akcent": "z kontekstem",
+ "opis": "Pociąg sprzątany w siedem minut. Małpy z własnym basenem. I góra, która trafiła na listę UNESCO za to, co zrobiła ze sztuką.",
+ "seo": "Japonia z kontekstem: superekspresy, jelenie z Nary, góra Fudżi i zasady wjazdu dla Polaków. Rolki, ciekawostki i źródła.",
+ "hero": {
+  "src": "/kierunki/japonia/hero.webp",
+  "maly": "/kierunki/japonia/hero-960.webp",
+  "og": "/kierunki/japonia/og.jpg",
+  "alt": "Góra Fudżi nad jeziorem Kawaguchi, na pierwszym planie czerwone liście klonu",
+  "autor": "dconvertini, CC BY-SA 2.0, kadr",
+  "url": "https://commons.wikimedia.org/wiki/File:Kawaguchiko_%26_Fuji,_Japan_(48852141032).jpg"
+ },
+ "liczby": [
+  {
+   "liczba": "3776 m",
+   "opis": "ma Fudżi, wulkan i cel pielgrzymek"
+  },
+  {
+   "liczba": "1,6 minuty",
+   "opis": "wyniosło średnie opóźnienie pociągu Tōkaidō Shinkansen w roku 2023, razem z żywiołami"
+  },
+  {
+   "liczba": "1465",
+   "opis": "jeleni naliczono w parku Nara podczas rekordowego liczenia"
+  }
+ ],
+ "ciekawostki": [
+  {
+   "tytul": "Góra wpisana za sztukę i wiarę",
+   "tekst": "Fudżi to wulkan, ale UNESCO wpisało go na listę jako święte miejsce i źródło inspiracji artystów. Wpis obejmuje 25 miejsc: szlaki pielgrzymów, chramy, jeziora i wodospady. Drzeworyty z widokiem góry mocno wpłynęły na sztukę Zachodu.",
+   "foto": {
+    "src": "/kierunki/japonia/fudzi.webp",
+    "alt": "Fudżi i czerwony klon nad jeziorem Kawaguchi",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Alpsdake, CC BY-SA 4.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "UNESCO",
+     "url": "https://whc.unesco.org/en/list/1418/"
+    }
+   ]
+  },
+  {
+   "tytul": "Miliardy pasażerów i czyste konto",
+   "tekst": "Linia Tōkaidō Shinkansen łączy Tokio, Nagoję i Osakę od 1964 roku. Przewiozła około 7 miliardów ludzi. Przewoźnik podaje, że przez ten czas w wypadku pociągu nie zginął ani nie został ranny żaden pasażer na pokładzie.",
+   "foto": {
+    "src": "/kierunki/japonia/shinkansen.webp",
+    "alt": "Shinkansen serii N700 na torach w Tokio",
+    "szer": 900,
+    "wys": 600,
+    "autor": "David Kernan, CC BY 4.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:N700_Series_Shinkansen_on_Tokaido_Line_Tokyo_March_2015.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Central Japan Railway",
+     "url": "https://global.jr-central.co.jp/en/company/about_shinkansen/"
+    }
+   ]
+  },
+  {
+   "tytul": "Jelenie, które są pomnikiem przyrody",
+   "tekst": "Jelenie w Narze żyją dziko od ponad 1300 lat. Uchodzą za posłańców bogów z chramu Kasuga i są chronione jako pomnik przyrody. Jesienią samce bywają agresywne, więc trzymaj dystans.",
+   "foto": {
+    "src": "/kierunki/japonia/nara.webp",
+    "alt": "Jelenie nad wodą w parku Nara jesienią",
+    "szer": 900,
+    "wys": 600,
+    "autor": "Marek Ślusarczyk (Tupungato) Photo portfolio, CC BY 3.0, kadr",
+    "url": "https://commons.wikimedia.org/wiki/File:005_Autumn_in_Nara_Park,_Japan_-_Nara_deer_CC-BY_Creative_Commons_Attribution.jpg"
+   },
+   "zrodla": [
+    {
+     "nazwa": "Nara Travelers Guide",
+     "url": "https://narashikanko.or.jp/en/deer"
+    },
+    {
+     "nazwa": "Nippon.com",
+     "url": "https://www.nippon.com/en/japan-data/h02496/"
+    }
+   ]
+  }
+ ],
+ "praktyczne": {
+  "stan": "2026-12-29",
+  "punkty": [
+   {
+    "tytul": "Dokument",
+    "tekst": "Potrzebny jest ważny paszport. Dowód osobisty nie wystarczy.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/JP"
+    }
+   },
+   {
+    "tytul": "Wiza",
+    "tekst": "Turysta nie potrzebuje wizy, jeśli zostaje do 90 dni i nie pracuje.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/JP"
+    }
+   },
+   {
+    "tytul": "Formalności na lotnisku",
+    "tekst": "Dane do kontroli granicznej i celnej możesz wpisać przed podróżą w bezpłatnym serwisie Visit Japan Web.",
+    "zrodlo": {
+     "nazwa": "Digital Agency",
+     "url": "https://services.digital.go.jp/en/visit-japan-web"
+    }
+   },
+   {
+    "tytul": "Trzęsienia ziemi i tajfuny",
+    "tekst": "Ziemia trzęsie się tu regularnie, a od czerwca do grudnia zdarzają się tajfuny. MSZ poleca aplikację NHK WORLD-JAPAN z komunikatami po angielsku.",
+    "zrodlo": {
+     "nazwa": "MSZ, Odyseusz",
+     "url": "https://odyseusz.gov.pl/JP"
+    }
+   }
+  ]
+ },
+ "oferta": null
+}
